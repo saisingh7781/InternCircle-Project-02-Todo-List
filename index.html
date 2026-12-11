@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean task manager that saves your tasks in your browser.">
+  <title>TaskFlow | Your Daily Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow home">
+        <span class="brand-mark">✓</span>
+        <span>TaskFlow</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+        <span class="local-badge"><span class="status-dot"></span> Saved on this device</span>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1>Make today <span>count.</span></h1>
+      <p class="subtitle">A little progress each day adds up to big results.</p>
+      <p id="today-label" class="today-label"></p>
+    </section>
+
+    <section class="task-panel" aria-label="Task manager">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">MY TASKS</p>
+          <h2>Today's focus</h2>
+        </div>
+        <div class="mini-stats" aria-label="Task summary">
+          <div><strong id="total-count">0</strong><span>Total</span></div>
+          <div><strong id="due-count">0</strong><span>Due today</span></div>
+        </div>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Enter a new task</label>
+        <input id="task-input" type="text" maxlength="120" placeholder="What do you need to get done?" autocomplete="off">
+        <select id="priority-input" class="priority-select" aria-label="Task priority">
+          <option value="medium">Medium priority</option>
+          <option value="high">High priority</option>
+          <option value="low">Low priority</option>
+        </select>
+        <input id="due-input" class="date-input" type="date" aria-label="Due date">
+        <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+      </form>
+
+      <div class="progress-section">
+        <div class="progress-copy">
+          <span>Daily progress</span>
+          <strong id="progress-label">0% complete</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Task completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <div class="list-tools">
+          <label class="search-wrap" for="task-search">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Search tasks</span>
+            <input id="task-search" type="search" placeholder="Search">
+          </label>
+          <select id="sort-select" class="sort-select" aria-label="Sort tasks">
+            <option value="newest">Newest</option>
+            <option value="priority">Priority</option>
+            <option value="due">Due date</option>
+          </select>
+          <span class="remaining" id="remaining-count">0 tasks left</span>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">✦</div>
+        <h3 id="empty-title">Your list is clear</h3>
+        <p id="empty-message">Add a task above and make your day productive.</p>
+      </div>
+
+      <footer class="panel-footer">
+        <span id="footer-summary">Small steps. Great progress.</span>
+        <button id="clear-completed" class="clear-button" type="button">Clear completed</button>
+      </footer>
+    </section>
+
+    <p class="privacy-note"><span>🔒</span> Your tasks stay in this browser using LocalStorage.</p>
+    <footer class="page-footer">Designed and developed with HTML, CSS & JavaScript</footer>
+  </main>
+</body>
+</html>
